@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasa a VII-a</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: relative;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .wallpaper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-4.0.3');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: -1;
+            transition: background-image 1s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            animation: fadeIn 2s;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(to right, #ffdd59, #ff7e5f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            margin: 20px 0;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            color: #ffdd59;
+        }
+        
+        .wallpaper-control {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+        
+        .wallpaper-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .wallpaper-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .director {
+            text-align: center;
+            margin: 30px 0;
+            animation: fadeIn 2s;
+        }
+        
+        .director-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 450px;
+            margin: 0 auto;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .director-card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #ffdd59;
+        }
+        
+        .director-card p {
+            font-size: 1.4rem;
+        }
+        
+        .class-leaders {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+            animation: slideUp 1.5s;
+        }
+        
+        .leader {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .leader:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .leader-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid #fff;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .leader:hover .leader-img {
+            transform: scale(1.05);
+        }
+        
+        .leader h3 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            color: #ffdd59;
+        }
+        
+        .leader p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .students {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            animation: slideUp 1.5s;
+        }
+        
+        .student {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 18px;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, background 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .student:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .schedule {
+            margin: 50px 0;
+            animation: fadeIn 2s;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+            min-width: 800px;
+        }
+        
+        th, td {
+            padding: 18px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .hour-cell {
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        @media (max-width: 768px) {
+            .wallpaper-control {
+                position: relative;
+                top: 0;
+                left: 0;
+                text-align: center;
+                margin: 20px 0;
+            }
+            
+            .class-leaders {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .leader {
+                width: 90%;
+            }
+            
+            table {
+                font-size: 0.85rem;
+            }
+            
+            th, td {
+                padding: 12px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wallpaper"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="floating">Clasa a VII-a</h1>
+        </header>
+        
+        <div class="wallpaper-control">
+            <button class="wallpaper-btn" id="changeWallpaper">
+                <i class="fas fa-image"></i> Schimbă background-ul
+            </button>
+        </div>
+        
+        <section class="director">
+            <div class="director-card floating">
+                <h3>DIRIGINTE</h3>
+                <p>Voine Eugen</p>
+            </div>
+        </section>
+        
+        <section class="class-leaders">
+            <div class="leader pulse">
+                <img src="https://placehold.co/140x140/6a11cb/FFFFFF?text=IO" alt="Iulia Olivia" class="leader-img">
+                <h3>IULIA OLIVIA</h3>
+                <p>Șeful clasei 1</p>
+            </div>
+            
+            <div class="leader pulse">
+                <img src="https://placehold.co/140x140/2575fc/FFFFFF?text=CI" alt="Cretu Irina" class="leader-img">
+                <h3>CRETU IRINA</h3>
+                <p>Șef adjunct 2</p>
+            </div>
+            
+            <div class="leader pulse">
+                <img src="https://placehold.co/140x140/ffdd59/333333?text=NA" alt= "Alexandru NITA" class="leader-img">
+                <h3>ALEXANDRU NITA</h3>
+                <p>Șef adjunct 3</p>
+            </div>
+        </section>
+        
+        <section class="students">
+            <div class="student">MINCA ALEXANDRU</div>
+            <div class="student">ANTONIA STOICA</div>
+            <div class="student">SERBAN AURORA</div>
+            <div class="student">STROE NICOLAS</div>
+            <div class="student">DASCALU EDUARD</div>
+            <div class="student">IONITA DAVID</div>
+            <div class="student">GEANINA</div>
+            <div class="student">BOSOMOIU DELIA</div>
+            <div class="student">STAN ARIANA</div>
+            <div class="student">VADUVA MARINA</div>
+            <div class="student">VADUVA DIANA</div>
+            <div class="student">GORAN LEONARDO</div>
+        </section>
+        
+        <section class="schedule">
+            <h2>Orarul complet al clasei</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ora</th>
+                        <th>Luni</th>
+                        <th>Marți</th>
+                        <th>Miercuri</th>
+                        <th>Joi</th>
+                        <th>Vineri</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="hour-cell">08-09</td>
+                        <td>MATEMATICĂ</td>
+                        <td>MATEMATICĂ</td>
+                        <td>CHIMIE</td>
+                        <td>MATE</td>
+                        <td>MATE</td>
+                    </tr>
+                    <tr>
+                        <td class="hour-cell">09-10</td>
+                        <td>FIZICĂ</td>
+                        <td>LB. ROMÂNĂ</td>
+                        <td>FIZICĂ</td>
+                        <td>GEOGRAFIE</td>
+                        <td>ED. FIZICĂ</td>
+                    </tr>
+                    <tr>
+                        <td class="hour-cell">10-11</td>
+                        <td>ROMÂNĂ</td>
+                        <td>LB. FRANCEZĂ</td>
+                        <td>DIRIGENȚIE</td>
+                        <td>LB. FRANCEZĂ</td>
+                        <td>TIC</td>
+                    </tr>
+                    <tr>
+                        <td class="hour-cell">11-12</td>
+                        <td>LB. ENGLEZĂ</td>
+                        <td>RELIGIE</td>
+                        <td>ISTORIE</td>
+                        <td>OPT. MATE</td>
+                        <td>LB. ROMANĂ</td>
+                    </tr>
+                    <tr>
+                        <td class="hour-cell">12-13</td>
+                        <td>LATINĂ</td>
+                        <td>BIOLOGIE</td>
+                        <td>LB. ROMÂNĂ</td>
+                        <td>TEHNOLOGIE</td>
+                        <td>ED. FIZICĂ</td>
+                    </tr>
+                    <tr>
+                        <td class="hour-cell">13-14</td>
+                        <td>MUZICĂ</td>
+                        <td>BIOLOGIE</td>
+                        <td>CHIMIE</td>
+                        <td>SOCIALĂ</td>
+                        <td>DESEN</td>
+                    </tr>
+                    <tr>
+                        <td class="hour-cell">14-15</td>
+                        <td></td>
+                        <td>ENGLEZĂ</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+    
+    <footer>
+        <p>PAGINA WEB FACUTA DE ALEX M</p>
+    </footer>
+
+    <script>
+        // Listă de wallpaper-uri frumoase
+        const wallpapers = [
+            'https://images.unsplash.com/photo-1579546929662-711aa81148cf?ixlib=rb-4.0.3',
+            'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?ixlib=rb-4.0.3',
+            'https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?ixlib=rb-4.0.3',
+            'https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3',
+            'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3',
+            'https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3',
+            'https://images.unsplash.com/photo-1426604966848-d7adac402bff?ixlib=rb-4.0.3'
+        ];
+        
+        const wallpaperElement = document.querySelector('.wallpaper');
+        const changeButton = document.getElementById('changeWallpaper');
+        
+        let currentWallpaper = 0;
+        
+        // Funcție pentru schimbarea wallpaper-ului
+        function changeWallpaper() {
+            currentWallpaper = (currentWallpaper + 1) % wallpapers.length;
+            wallpaperElement.style.backgroundImage = `url('${wallpapers[currentWallpaper]}')`;
+        }
+        
+        // Adăugare event listener pentru buton
+        changeButton.addEventListener('click', changeWallpaper);
+        
+        // Animatie pentru elemente la scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.leader, .student, .director-card');
+            
+            function checkScroll() {
+                animatedElements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if (elementPosition < screenPosition) {
+                        element.style.opacity = 1;
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            }
+            
+            // Setează opacitatea inițială
+            animatedElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            window.addEventListener('scroll', checkScroll);
+            checkScroll(); // Verifică la încărcare
+        });
+    </script>
+</body>
+</html>
